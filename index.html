@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Satya 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --pink:#ff4d6d;
+  --soft:#fff0f3;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+/* LOADING */
+#loader{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+
+.rose{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:radial-gradient(circle,#ff8fa3,#c9184a);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+}
+
+#meter{
+  margin-top:20px;
+  font-size:1.2rem;
+}
+
+/* MAIN */
+#app{
+  display:none;
+  height:100vh;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  opacity:0;
+  transition:opacity 1.5s;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+}
+
+.text{
+  position:absolute;
+  bottom:18%;
+  font-size:1.4rem;
+  padding:0 15px;
+}
+
+/* MUSIC */
+#musicBtn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  z-index:5;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="rose"></div>
+  <div id="meter">Our love is loading… 0%</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <div class="slide active">
+    <img src="assets/img1.jpg">
+    <div class="overlay"></div>
+    <div class="text">Laughing with everyone, but noticing only you.</div>
+  </div>
+
+  <div class="slide">
+    <img src="assets/img2.jpg">
+    <div class="overlay"></div>
+    <div class="text">It started as friendship… and quietly became love.</div>
+  </div>
+
+  <div class="slide">
+    <div class="overlay"></div>
+    <div class="text">
+      During Dussehra holidays,<br>
+      I missed you more than I expected.
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="assets/img3.jpg">
+    <div class="overlay"></div>
+    <div class="text">
+      27th November 2025<br>
+      Manasa Hills<br>
+      You chose me.
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="overlay"></div>
+    <div class="text">
+      I want to hold you and let you breathe.<br>
+      Listen without fixing.<br>
+      Pull you closer.
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="overlay"></div>
+    <div class="text">
+      🌹 Happy Rose Day, My Love 🌹<br><br>
+      Satya, I will love you till I breathe.<br>
+      — Yours, Baddam ❤️
+    </div>
+  </div>
+
+</div>
+
+<button id="musicBtn">🎵</button>
+<audio id="music" src="assets/music.mp3" loop></audio>
+
+<script>
+let percent=0;
+const meter=document.getElementById("meter");
+const loader=document.getElementById("loader");
+const app=document.getElementById("app");
+
+const load=setInterval(()=>{
+  percent++;
+  meter.innerText=`Our love is loading… ${percent}%`;
+  if(percent===100){
+    clearInterval(load);
+    loader.style.display="none";
+    app.style.display="block";
+  }
+},30);
+
+// SLIDES
+let slides=document.querySelectorAll(".slide");
+let i=0;
+setInterval(()=>{
+  slides[i].classList.remove("active");
+  i=(i+1)%slides.length;
+  slides[i].classList.add("active");
+},6000);
+
+// MUSIC
+document.getElementById("musicBtn").onclick=()=>{
+  document.getElementById("music").play();
+};
+
+console.log("Made with love for Satya ❤️");
+</script>
+
+</body>
+</html>
